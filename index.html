@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Valentine Love ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+color:white;
+overflow:hidden;
+background:#330022;
+}
+
+.page{
+display:none;
+height:100vh;
+padding-top:80px;
+}
+.active{display:block;}
+
+button{
+padding:12px 25px;
+background:#ff0066;
+border:none;
+color:white;
+border-radius:25px;
+font-size:18px;
+cursor:pointer;
+margin-top:20px;
+}
+
+.line{
+font-size:26px;
+margin:15px;
+min-height:40px;
+}
+
+.heart,.rose{
+position:fixed;
+font-size:24px;
+animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+from{transform:translateY(-10vh);}
+to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body onclick="burst(event)">
+
+<!-- MUSIC -->
+<audio autoplay loop>
+<source src="https://www.fesliyanstudios.com/play-mp3/387">
+</audio>
+
+<!-- PASSWORD -->
+<div id="p0" class="page active">
+<h1>Enter Secret ❤️</h1>
+<input id="pass">
+<br><br>
+<button onclick="check()">Enter</button>
+</div>
+
+<!-- INTRO -->
+<div id="p1" class="page">
+<div class="line"></div>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- TITLE -->
+<div id="p2" class="page">
+<h1>❤️ Happy Valentine Day Babe ❤️</h1>
+<button onclick="next()">Start</button>
+</div>
+
+<!-- KISS -->
+<div id="p3" class="page">
+<div class="line"></div>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- HUG -->
+<div id="p4" class="page">
+<div class="line"></div>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- YAAD -->
+<div id="p5" class="page">
+<div class="line"></div>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- LONG DRIVE -->
+<div id="p6" class="page">
+<div class="line"></div>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- DATE -->
+<div id="p7" class="page">
+<h2>Babe… kya tum mere saath Valentine Date par chalogi? ❤️</h2>
+<button onclick="yes()">YES</button>
+<button id="no" onmouseover="move()">NO</button>
+</div>
+
+<script>
+let texts=[
+"",
+"Kaisi ho…\nUmeed hai badhiya hi hogi…\nBas kuch baatein thi jo tumse kehni thi… ❤️",
+"",
+"Babe… wo din abhi bhi yaad hai…\nJab hum dono khamosh baithe the…\nSirf dil ki dhadkan sunai de rahi thi…\nAur phir wo pehla kiss 💋\nMeri life ka sabse beautiful moment ban gaya…",
+"Babe… jab tumhe hug kiya tha…\nLaga duniya ruk gayi…\nJaise har tension khatam ho gayi…\nSirf sukoon hi sukoon tha… 🤗",
+"Babe… kabhi kabhi tumhari bahut yaad aati hai…\nTumhare bina sab adhoora lagta hai…\nTum meri life ka best surprise ho… ❤️",
+"Babe… ek choti si wish hai…\nTumhare saath long drive par jana hai…\nRaat ho aur slow music ho…\nAur tum mere paas baithi ho… 🚗❤️"
+];
+
+let page=0;
+let charIndex=0;
+
+function type(){
+let box=document.querySelector("#p"+page+" .line");
+if(!box) return;
+if(charIndex<texts[page].length){
+box.innerHTML+=texts[page].charAt(charIndex);
+charIndex++;
+setTimeout(type,35);
+}
+}
+
+function showPage(n){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+page=n;
+document.getElementById("p"+page).classList.add("active");
+charIndex=0;
+let box=document.querySelector("#p"+page+" .line");
+if(box){box.innerHTML=""; type();}
+}
+
+function check(){
+if(pass.value==="amarjeet") showPage(1);
+else alert("Wrong Password");
+}
+
+function next(){
+showPage(page+1);
+}
+
+function move(){
+let n=document.getElementById("no");
+n.style.position="absolute";
+n.style.left=Math.random()*80+"%";
+n.style.top=Math.random()*80+"%";
+}
+
+function yes(){
+
+// SOUND
+new Audio("https://www.fesliyanstudios.com/play-mp3/6677").play();
+
+// BIG TEXT
+let msg=document.createElement("div");
+msg.innerHTML="LOVE YOU BABE 💗";
+msg.style.position="fixed";
+msg.style.top="50%";
+msg.style.left="50%";
+msg.style.transform="translate(-50%,-50%)";
+msg.style.fontSize="70px";
+msg.style.fontWeight="bold";
+msg.style.color="#ff66cc";
+msg.style.textShadow="0 0 40px red";
+msg.style.zIndex="999";
+document.body.appendChild(msg);
+
+// FIREWORKS
+for(let i=0;i<200;i++){
+let f=document.createElement("div");
+f.style.position="fixed";
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*100+"vh";
+f.style.fontSize="30px";
+f.innerHTML = Math.random()>0.5 ? "🎆" : "💖";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),2500);
+}
+}
+
+/* HEART BURST */
+function burst(e){
+for(let i=0;i<10;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=e.clientX+"px";
+h.style.top=e.clientY+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),1500);
+}
+}
+
+/* HEART RAIN */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},400);
+
+/* ROSE FALL */
+setInterval(()=>{
+let r=document.createElement("div");
+r.className="rose";
+r.innerHTML="🌹";
+r.style.left=Math.random()*100+"vw";
+document.body.appendChild(r);
+setTimeout(()=>r.remove(),6000);
+},700);
+</script>
+
+</body>
+</html>
